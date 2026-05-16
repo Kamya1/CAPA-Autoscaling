@@ -1,0 +1,25 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: capa-context-aware-backend
+  namespace: capa-demo
+spec:
+  scaleTargetRef:
+    name: backend
+  minReplicaCount: 2
+  maxReplicaCount: 14
+  pollingInterval: 5
+  cooldownPeriod: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring:9090
+        metricName: capa_spike_probability
+        threshold: "60"
+        query: avg(capa_spike_probability)
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring:9090
+        metricName: capa_predicted_request_rate
+        threshold: "25000"
+        query: avg(capa_predicted_request_rate)

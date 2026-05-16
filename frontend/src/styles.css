@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111827;
+  background: #f4f6f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.stadium-bowl {
+  background:
+    linear-gradient(140deg, rgba(15, 23, 42, 0.88), rgba(30, 64, 175, 0.66)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 18px);
+}
+
+.crowd-row {
+  background-image: radial-gradient(circle, rgba(248, 250, 252, 0.95) 1px, transparent 1.5px);
+  background-size: 10px 8px;
+}
+
+.request-stream span {
+  animation: stream 1.8s linear infinite;
+}
+
+@keyframes stream {
+  0% { transform: translateX(-20%); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(340%); opacity: 0; }
+}
+
+.pulse-alert {
+  animation: pulseAlert 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseAlert {
+  0%, 100% { box-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.12); }
+}

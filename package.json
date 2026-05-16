@@ -1,0 +1,14 @@
+{
+  "name": "capa-autoscaling-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Context-Augmented Predictive Autoscaling research prototype.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"python -m uvicorn app.main:app --app-dir ml-service --reload --port 8000\"",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "docker:up": "docker compose up --build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
